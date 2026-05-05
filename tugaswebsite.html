@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SALMOKJI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #e8c46a;
+      --cyan: #00d4ff;
+      --dark: #06090f;
+      --panel: #0d1420;
+      --border: #1e2d45;
+      --text: #c8d8e8;
+      --accent: #ff4e3a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 18s linear infinite;
+    }
+    .ticker-inner span { margin: 0 3rem; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 60px 20px 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,212,255,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(232,196,106,0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #04080f 0%, #0a1628 50%, #040810 100%);
+    }
+    .star-field {
+      position: absolute; inset: 0; z-index: 1;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 75%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 10% 50%, rgba(200,220,255,0.8) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 20%, rgba(200,220,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,0.5) 0%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    /* subtitle line above title */
+    .hero-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 55%, var(--cyan) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    /* nav */
+    .hero-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-top: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .hero-nav a {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      background: rgba(13,20,32,0.7);
+      transition: all 0.25s;
+      clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+    }
+    .hero-nav a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(0,212,255,0.08);
+    }
+
+    /* soundtrack player */
+    .soundtrack-bar {
+      margin-top: 40px;
+      background: rgba(13,20,32,0.85);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      padding: 14px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+    .soundtrack-bar .label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .soundtrack-bar audio { height: 28px; filter: invert(1) hue-rotate(180deg); min-width: 240px; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.6em;
+      background: linear-gradient(180deg, var(--cyan), var(--gold));
+      flex-shrink: 0;
+    }
+    .section-title .num {
+      color: var(--cyan);
+      font-size: 0.8em;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── SINOPSIS ── */
+    #sinopsis { background: var(--dark); }
+    .sinopsis-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #9bb3cc;
+      max-width: 800px;
+    }
+    .sinopsis-text strong { color: var(--gold); }
+    .sinopsis-text .highlight {
+      color: var(--cyan);
+      font-style: italic;
+    }
+
+    /* ── TRAILER ── */
+    #trailer { background: #070c14; }
+    .trailer-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      overflow: hidden;
+    }
+    .trailer-wrapper iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+
+    /* ── PRODUKSI ── */
+    #produksi { background: var(--dark); }
+    .produksi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    @media(max-width:600px){ .produksi-grid { grid-template-columns: 1fr; } }
+
+    .produksi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .produksi-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+    .produksi-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+    .actor-list { list-style: none; }
+    .actor-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .actor-list li:last-child { border-bottom: none; }
+    .actor-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      color: var(--cyan);
+      opacity: 0.6;
+    }
+    .actor-name { font-weight: 600; color: #fff; }
+    .actor-role { font-size: 0.8rem; color: #5a7a9a; font-style: italic; }
+
+    .award-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .award-item:last-child { border-bottom: none; }
+    .award-icon { font-size: 1.4rem; }
+    .award-text { font-size: 0.9rem; color: var(--gold); font-weight: 600; }
+    .award-sub { font-size: 0.75rem; color: #5a7a9a; margin-top: 2px; }
+
+    /* ── JADWAL ── */
+    #jadwal { background: #070c14; }
+    .jadwal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Rajdhani', sans-serif;
+    }
+    .jadwal-table th {
+      background: rgba(0,212,255,0.07);
+      color: var(--cyan);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .jadwal-table td {
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: middle;
+      text-align: center;
+      color: #9bb3cc;
+    }
+    .jadwal-table td.time {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .jadwal-table td.film-main {
+      color: #fff;
+      font-weight: 600;
+    }
+    .jadwal-table td.gala {
+      background: rgba(232,196,106,0.07);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 2px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-eng { background: rgba(0,212,255,0.15); color: var(--cyan); }
+    .badge-special { background: rgba(232,196,106,0.15); color: var(--gold); }
+    .badge-imax { background: rgba(255,78,58,0.15); color: #ff7060; }
+    .badge-maint { background: rgba(80,80,80,0.3); color: #5a7a9a; }
+
+    /* ── TIKET ── */
+    #tiket { background: var(--dark); }
+    .form-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      padding: 40px;
+      max-width: 700px;
+    }
+    .form-box legend {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media(max-width:500px){ .form-row { grid-template-columns: 1fr; } }
+    .form-row label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5a7a9a;
+    }
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row select {
+      background: rgba(6,9,15,0.8);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.9rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-row input:focus, .form-row select:focus {
+      border-color: var(--cyan);
+    }
+    select option { background: #0d1420; }
+
+    /* radio & checkbox */
+    .radio-group, .check-group {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .radio-group label, .check-group label {
+      display: flex; align-items: center; gap: 6px;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      color: var(--text);
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      background: rgba(6,9,15,0.6);
+      transition: all 0.2s;
+    }
+    .radio-group label:hover, .check-group label:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .radio-group input, .check-group input { accent-color: var(--gold); }
+
+    .btn-group { display: flex; gap: 14px; margin-top: 32px; }
+    .btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 12px 32px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      clip-path: polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #c9a04a);
+      color: #06090f;
+    }
+    .btn-primary:hover { filter: brightness(1.15); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border) !important;
+      clip-path: none;
+    }
+    .btn-secondary:hover { border-color: var(--cyan) !important; color: var(--cyan); }
+
+    /* ── LOKASI ── */
+    #lokasi { background: #070c14; }
+    .map-container {
+      width: 100%;
+      aspect-ratio: 16/6;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+    .map-container iframe {
+      width: 100%; height: 100%; border: none; filter: grayscale(0.3) invert(0.9) hue-rotate(180deg);
+    }
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 70%, var(--dark) 100%);
+    }
+    .map-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-decoration: none;
+      border: 1px solid var(--cyan);
+      padding: 8px 18px;
+      transition: all 0.2s;
+    }
+    .map-open-btn:hover { background: rgba(0,212,255,0.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #030609;
+      border-top: 1px solid var(--border);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      color: #2a3a50;
+      letter-spacing: 0.1em;
+    }
+    footer span { color: #4a6a8a; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Promo tiket">
+  <div class="ticker-inner">
+    <span>🚨 TIKET PRE-SALE "NUSANTARA 2045" DISKON 50% PENAYANGAN PERDANA! 🚨</span>
+    <span>🚨 TIKET PRE-SALE "NUSANTARA 2045" DISKON 50% PENAYANGAN PERDANA! 🚨</span>
+    <span>🚨 TIKET PRE-SALE "NUSANTARA 2045" DISKON 50% PENAYANGAN PERDANA! 🚨</span>
+    <span>🚨 TIKET PRE-SALE "NUSANTARA 2045" DISKON 50% PENAYANGAN PERDANA! 🚨</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="star-field"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Studio Nusantara Production · 2045</p>
+    <h1>NUSANTARA 2045</h1>
+    <p class="hero-sub">SALMOKJI</p>
+
+    <nav class="hero-nav">
+      <a href="#sinopsis">Sinopsis</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#produksi">Info Produksi</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#tiket">Pesan Tiket</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+
+    <div class="soundtrack-bar">
+      <div>
+        <div class="label">🎵 Official Soundtrack</div>
+        <div style="font-size:0.85rem;color:var(--gold);margin-top:2px;font-family:'Rajdhani',sans-serif;">"Spektrum Harapan"</div>
+      </div>
+      <audio controls>
+        <source src="MELANCHOLIA Music Box _Sad, creepy song_.mp3" type="audio/mpeg"/>
+        Browser tidak mendukung audio.
+      </audio>
+    </div>
+  </div>
+</header>
+
+<hr class="divider"/>
+
+<!-- 1. SINOPSIS -->
+<section id="sinopsis">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">01</span> Sinopsis Film</h2>
+    <p class="sinopsis-text">
+      Cerita berpusat pada sebuah lokasi terpencil bernama Waduk Salmokji. Tempat ini dikenal oleh penduduk lokal sebagai area terlarang karena sejarah kelamnya yang melibatkan serangkaian penghilangan orang secara misterius. Judul "Whispering Water" merujuk pada fenomena aneh di mana orang-orang yang mendekati waduk tersebut mengaku mendengar bisikan-bisikan dari bawah permukaan air.
+
+Kim Hye-yoon memerankan karakter seorang wanita muda yang terpaksa kembali ke desa masa kecilnya setelah menerima kabar bahwa adiknya menghilang di sekitar waduk tersebut. Pencariannya membawanya pada kenyataan pahit bahwa ada kekuatan kuno yang bersemayam di dasar Salmokji, menunggu untuk menarik siapa pun yang mendengarkan "bisikan" tersebut.
+    </p>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 2. TRAILER -->
+<section id="trailer" style="background:#070c14;">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">02</span> Official Trailer</h2>
+    <div class="trailer-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/7h78sMP2wSQ?rel=0&modestbranding=1"
+        title="Official Trailer — NUSANTARA 2045"
+        allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 3. PRODUKSI -->
+<section id="produksi">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">03</span> Informasi Produksi</h2>
+    <div class="produksi-grid">
+
+      <div class="produksi-card">
+        <h3>Aktor Utama</h3>
+        <ul class="actor-list">
+          <li>
+            <span class="actor-num">01</span>
+            <div>
+              <div class="actor-name">Reza Rahadian</div>
+              <div class="actor-role">Kapten Arya</div>
+            </div>
+          </li>
+          <li>
+            <span class="actor-num">02</span>
+            <div>
+              <div class="actor-name">Chelsea Islan</div>
+              <div class="actor-role">Dr. Kirana</div>
+            </div>
+          </li>
+          <li>
+            <span class="actor-num">03</span>
+            <div>
+              <div class="actor-name">Iko Uwais</div>
+              <div class="actor-role">Komandan Pasukan</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="produksi-card">
+        <h3>Penghargaan</h3>
+        <div class="award-item">
+          <div class="award-icon">🏆</div>
+          <div>
+            <div class="award-text">Best Visual Effect</div>
+            <div class="award-sub">Sci-Fi Fest</div>
+          </div>
+        </div>
+        <div class="award-item">
+          <div class="award-icon">🎵</div>
+          <div>
+            <div class="award-text">Best Original Soundtrack</div>
+            <div class="award-sub">2026</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 4. JADWAL -->
+<section id="jadwal" style="background:#070c14;">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">04</span> Jadwal Penayangan &amp; Lokasi Studio</h2>
+    <div style="overflow-x:auto;">
+      <table class="jadwal-table">
+        <thead>
+          <tr>
+            <th rowspan="2">WAKTU</th>
+            <th colspan="2">STUDIO REGULER</th>
+            <th rowspan="2">STUDIO IMAX 3D</th>
+          </tr>
+          <tr>
+            <th>Studio 1</th>
+            <th>Studio 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">13:00 – 15:00</td>
+            <td class="film-main" colspan="1">Nusantara 2045 <small style="color:#5a7a9a;">(Sesi Utama)</small></td>
+            <td>Dokumenter Antariksa</td>
+            <td>Maintenance Device <span class="badge badge-maint">—</span></td>
+          </tr>
+          <tr>
+            <td class="time">16:00 – 18:00</td>
+            <td class="film-main">Nusantara 2045 <span class="badge badge-eng">ENG SUB</span></td>
+            <td class="film-main" colspan="2">Nusantara 2045 <span class="badge badge-special">SPECIAL ED.</span></td>
+          </tr>
+          <tr>
+            <td class="time">19:00 – 21:00</td>
+            <td class="gala" colspan="3">⭐ GALA PREMIERE (GABUNG STUDIO 1 &amp; 2) ⭐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 5. TIKET -->
+<section id="tiket">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">05</span> Form Pemesanan Tiket Pre-Sale</h2>
+    <div class="form-box">
+      <legend>Isi formulir di bawah ini untuk memesan kursi Anda secara eksklusif</legend>
+
+      <div class="form-row">
+        <label for="nama">Nama Pemesan</label>
+        <input type="text" id="nama" placeholder="Nama Lengkap"/>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="email@domain.com"/>
+      </div>
+
+      <div class="form-row">
+        <label>Kategori Tiket</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tiket" value="reguler" checked/> Reguler 2D</label>
+          <label><input type="radio" name="tiket" value="imax"/> IMAX 3D</label>
+          <label><input type="radio" name="tiket" value="premiere"/> Premiere VIP</label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="lokasi-select">Pilih Lokasi</label>
+        <select id="lokasi-select">
+          <option>Jakarta Pusat</option>
+          <option>Jakarta Selatan</option>
+          <option>Jakarta Barat</option>
+          <option>Bandung</option>
+          <option>Surabaya</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Pilihan Snack</label>
+        <div class="check-group">
+          <label><input type="checkbox" name="snack" value="popcorn"/> Popcorn</label>
+          <label><input type="checkbox" name="snack" value="soda"/> Soda Large</label>
+          <label><input type="checkbox" name="snack" value="nachos"/> Nachos</label>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="kirimPesanan()">Kirim Pesanan</button>
+        <button class="btn btn-secondary" onclick="resetForm()">Reset Form</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- 6. LOKASI -->
+<section id="lokasi" style="background:#070c14;">
+  <div class="section reveal">
+    <h2 class="section-title"><span class="num">06</span> Lokasi Gala Premiere</h2>
+    <p style="color:#5a7a9a;font-family:'Rajdhani',sans-serif;font-size:0.9rem;margin-bottom:20px;letter-spacing:0.05em;">
+      Gunakan peta di bawah ini untuk menemukan lokasi bioskop penayangan perdana:
+    </p>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126752.65040581445!2d107.53519240955234!3d-6.8881685760784235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e66046daa813%3A0x9eddc58696c5b1d2!2sCGV%20Paris%20Van%20Java!5e0!3m2!1sid!2sid!4v1777950250842!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-overlay"></div>
+    </div>
+    <a class="map-open-btn" href="https://maps.google.com" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Buka di Maps
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>Copyright &copy; 2026 — <span>Studio Nusantara Production</span></div>
+  <div style="margin-top:6px;">Project Praktikum Pemrograman Web Dasar</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form handlers
+  function kirimPesanan() {
+    const nama = document.getElementById('nama').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!nama || !email) { alert('Harap isi Nama dan Email terlebih dahulu.'); return; }
+    alert('✅ Pesanan berhasil dikirim!\nTerima kasih, ' + nama + '.\nKonfirmasi akan dikirim ke ' + email);
+  }
+  function resetForm() {
+    document.getElementById('nama').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('lokasi-select').selectedIndex = 0;
+    document.querySelectorAll('input[name="tiket"]')[0].checked = true;
+    document.querySelectorAll('input[name="snack"]').forEach(c => c.checked = false);
+  }
+
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
